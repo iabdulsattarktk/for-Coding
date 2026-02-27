@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<!-- DOCTYPE: ye batata hai ke ye ek HTML5 document hai -->
+<html lang="en">
+<!-- html: sara page is tag ke andar hota hai -->
+
+<head>
+  <!-- head: page ki settings aur styling yahan hoti hai, screen par show nahi hoti -->
+
+  <meta charset="UTF-8">
+  <!-- charset: sari languages aur symbols support karta hai -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- viewport: mobile par page sahi size mein dikhaye -->
+
+  <title>AI Gadget Store</title>
+  <!-- title: browser tab par jo naam dikhta hai -->
+
+  <!-- Google Fonts: Syne (headings) + DM Sans (body) -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    /* ============================================================
+       CSS VARIABLES — Reusable colors aur values ek jagah define
+       ============================================================ */
+    :root {
+      --dark:       #08090d;    /* Sabse dark background */
+      --dark2:      #0f1117;    /* Card/section background */
+      --dark3:      #161820;    /* Hover background */
+      --border:     #1f2133;    /* Border color */
+      --accent:     #6c63ff;    /* Main purple accent */
+      --accent2:    #ff6584;    /* Pink accent */
+      --cyan:       #00e5ff;    /* Cyan highlight */
+      --text:       #f0f0f5;    /* Main text color */
+      --muted:      #5a5b7a;    /* Grey/muted text */
+      --green:      #00d68f;    /* Green (deals/discount) */
+      --card-r:     18px;       /* Card border-radius */
+    }
+
+    /* ============================================================
+       RESET — Browser ki default styling hata do
+       ============================================================ */
+    *, *::before, *::after {
+      margin: 0;              /* Default margin zero */
+      padding: 0;             /* Default padding zero */
+      box-sizing: border-box; /* Padding/border width mein count ho */
+    }
+
+    /* ============================================================
+       SCROLLBAR custom styling
+       ============================================================ */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 10px;
+    }
+
+    /* ============================================================
+       BODY
+       ============================================================ */
+    body {
+      font-family: 'DM Sans', sans-serif; /* Default font */
+      background-color: var(--dark);      /* Dark background */
+      color: var(--text);                 /* Default text color */
+      overflow-x: hidden;                 /* Side scroll band karo */
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       STICKY NAVBAR
+       position: sticky = page scroll karne par bhi upar rahe
+       ============================================================ */
+    .navbar {
+      position: sticky;          /* Sticky: scroll karo, upar hi rahe */
+      top: 0;                    /* Ekdum upar */
+      z-index: 999;              /* Sab ke upar rahe */
+      background: rgba(8, 9, 13, 0.85); /* Semi-transparent dark */
+      backdrop-filter: blur(18px);       /* Background blur effect (glass look) */
+      border-bottom: 1px solid var(--border);
+      padding: 0 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between; /* Logo left, links right */
+      height: 70px;
+    }
+
+    /* Navbar Logo */
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Logo ka gradient text */
+    .nav-logo span {
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      -webkit-background-clip: text;    /* Text par gradient lagao */
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Navbar links group */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    /* Har nav link */
+    .nav-links a {
+      color: var(--muted);        /* Grey color by default */
+      text-decoration: none;      /* Underline hata do */
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;     /* Smooth color change on hover */
+    }
+
+    .nav-links a:hover {
+      color: var(--text);         /* White on hover */
+    }
+
+    /* Cart button */
+    .nav-cart {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      color: var(--text) !important;
+      padding: 9px 18px !important;
+      border-radius: 12px;
+      font-weight: 600 !important;
+      transition: all 0.25s !important;
+    }
+
+    .nav-cart:hover {
+      background: var(--accent) !important;
+      border-color: var(--accent) !important;
+      color: white !important;
+    }
+
+    /* Cart item count badge */
+    .cart-count {
+      background: var(--accent2);  /* Pink badge */
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;         /* Gol shape */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ============================================================
+       HERO SECTION (Top banner)
+       ============================================================ */
+    .hero {
+      min-height: 88vh;           /* Almost full screen height */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 20px;
+      position: relative;
+      overflow: hidden;           /* Decorations card se bahar na jaye */
+    }
+
+    /* Glowing orb decoration (background) */
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(108,99,255,0.12) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      pointer-events: none;       /* Click nahi hota is par */
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;                 /* Decoration ke upar */
+      max-width: 780px;
+    }
+
+    /* Hero: small top label */
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(108,99,255,0.1);
+      border: 1px solid rgba(108,99,255,0.25);
+      padding: 7px 18px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #a89fff;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    /* Blinking dot */
+    .blink {
+      width: 6px;
+      height: 6px;
+      background: var(--cyan);
+      border-radius: 50%;
+      animation: blink 1.5s infinite; /* Blinking animation */
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    /* Hero heading */
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(38px, 6vw, 72px); /* Responsive font size */
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 22px;
+    }
+
+    /* Gradient text on heading */
+    .grad-text {
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Hero paragraph */
+    .hero p {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 36px;
+      line-height: 1.7;
+    }
+
+    /* Hero buttons row */
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Primary (filled) button */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      background: linear-gradient(135deg, var(--accent), #8b5cf6); /* Gradient button */
+      color: white;
+      border: none;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 30px rgba(108,99,255,0.35); /* Glow shadow */
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);             /* Hover par upar */
+      box-shadow: 0 14px 40px rgba(108,99,255,0.5);
+    }
+
+    /* Secondary (outline) button */
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--dark3);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Hero stats row */
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      margin-top: 56px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-item .num {
+      font-family: 'Syne', sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat-item .label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ============================================================
+       SECTION WRAPPER
+       ============================================================ */
+    .section {
+      padding: 90px 60px;         /* Top-bottom 90px, left-right 60px */
+    }
+
+    /* Section heading area */
+    .section-head {
+      text-align: center;
+      margin-bottom: 54px;
+    }
+
+    /* Small label above heading */
+    .section-tag {
+      display: inline-block;
+      background: rgba(108,99,255,0.1);
+      color: #a89fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(108,99,255,0.2);
+    }
+
+    .section-head h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 38px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* ============================================================
+       CATEGORY FILTER BUTTONS
+       ============================================================ */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;             /* Chote screen par wrap ho jao */
+    }
+
+    /* Each filter button */
+    .filter-btn {
+      padding: 9px 22px;
+      border-radius: 30px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.25s;
+      text-decoration: none;
+    }
+
+    /* Active/hover filter button */
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    /* ============================================================
+       PRODUCT GRID
+       grid-template-columns: auto grid — jitni jagah utne columns
+       ============================================================ */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 24px;                   /* Cards ke beech space */
+    }
+
+    /* ============================================================
+       PRODUCT CARD
+       ============================================================ */
+    .product-card {
+      background: var(--dark2);    /* Card background */
+      border: 1px solid var(--border);
+      border-radius: var(--card-r); /* Rounded corners */
+      overflow: hidden;             /* Image corners bhi round ho */
+      transition: all 0.35s ease;  /* Smooth hover animation */
+      position: relative;
+      cursor: pointer;
+    }
+
+    /* Card hover: upar uthao + glow shadow */
+    .product-card:hover {
+      transform: translateY(-10px);  /* 10px upar move */
+      border-color: rgba(108,99,255,0.4);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5),
+                  0 0 0 1px rgba(108,99,255,0.15); /* Double shadow */
+    }
+
+    /* ============================================================
+       PRODUCT IMAGE CONTAINER
+       overflow: hidden = zoom hone par image card se bahar na jaye
+       ============================================================ */
+    .product-img-box {
+      position: relative;
+      height: 210px;
+      overflow: hidden;             /* Image zoom agar card se bahar na jaye */
+      background: var(--dark3);
+    }
+
+    /* Product image */
+    .product-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;           /* Image crop ho par proper fit kare */
+      transition: transform 0.5s ease; /* Zoom transition */
+    }
+
+    /* Hover par image zoom in */
+    .product-card:hover .product-img-box img {
+      transform: scale(1.1);       /* 10% bada ho jaye */
+    }
+
+    /* Dark overlay (image ke upar) - hover par dikhti hai */
+    .product-img-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;                    /* Top, right, bottom, left sab 0 */
+      background: linear-gradient(to top, rgba(8,9,13,0.8) 0%, transparent 60%);
+      opacity: 0;                  /* By default chhupa hua */
+      transition: opacity 0.35s;
+    }
+
+    .product-card:hover .product-img-box::after {
+      opacity: 1;                  /* Hover par dikhao */
+    }
+
+    /* Quick view button (overlay mein) */
+    .quick-view {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px); /* Center + neeche chhupa hua */
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(8px);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 7px 20px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      opacity: 0;                  /* Pehle chhupa hua */
+      transition: all 0.3s ease;
+      z-index: 3;
+      white-space: nowrap;
+    }
+
+    /* Hover par quick view dikhao */
+    .product-card:hover .quick-view {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0); /* Upar aao */
+    }
+
+    /* Product badge (NEW, SALE, HOT) */
+    .product-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 2;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .badge-new  { background: var(--accent);  color: white; }
+    .badge-sale { background: var(--accent2); color: white; } /* Pink */
+    .badge-hot  { background: var(--green);   color: #000; }  /* Green */
+
+    /* Wishlist (heart) button - top right */
+    .wish-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      width: 34px;
+      height: 34px;
+      background: rgba(8,9,13,0.6);
+      backdrop-filter: blur(6px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: all 0.2s;
+      opacity: 0;                  /* Pehle chhupa hua */
+    }
+
+    /* Hover par heart button dikhao */
+    .product-card:hover .wish-btn {
+      opacity: 1;
+    }
+
+    .wish-btn:hover {
+      background: var(--accent2);
+      border-color: var(--accent2);
+    }
+
+    /* ============================================================
+       PRODUCT INFO (neeche ka hissa)
+       ============================================================ */
+    .product-info {
+      padding: 20px;
+    }
+
+    /* Category label */
+    .prod-category {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      margin-bottom: 7px;
+    }
+
+    /* Product name */
+    .prod-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    /* Star rating */
+    .prod-rating {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .stars {
+      color: #fbbf24;              /* Gold color for stars */
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .rating-count {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Divider line */
+    .prod-divider {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 16px;
+    }
+
+    /* Price + Button row */
+    .prod-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between; /* Price left, button right */
+    }
+
+    /* Price section */
+    .prod-price {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Current price */
+    .price-now {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    /* Old price (strikethrough) */
+    .price-old {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: line-through; /* Kaat do purani qeemat */
+    }
+
+    /* Discount percentage */
+    .price-off {
+      font-size: 11px;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    /* BUY NOW button (gradient) */
+    .buy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 20px;
+      background: linear-gradient(135deg, var(--accent), #8b5cf6); /* Gradient */
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(108,99,255,0.3);
+      text-decoration: none;
+    }
+
+    /* Buy button hover */
+    .buy-btn:hover {
+      background: linear-gradient(135deg, #8b5cf6, var(--accent)); /* Reverse gradient */
+      transform: scale(1.05);       /* Thoda bada */
+      box-shadow: 0 8px 30px rgba(108,99,255,0.5);
+    }
+
+    /* ============================================================
+       FEATURES STRIP (3 features row)
+       ============================================================ */
+    .features-strip {
+      background: var(--dark2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 40px 60px;
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    /* One feature item */
+    .feat-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .feat-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .feat-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .feat-desc {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ============================================================
+       DEAL OF THE DAY BANNER
+       ============================================================ */
+    .deal-banner {
+      background: linear-gradient(135deg, #1a1030, #0d1224);
+      border: 1px solid rgba(108,99,255,0.2);
+      border-radius: 24px;
+      padding: 50px;
+      display: flex;
+      align-items: center;
+      gap: 50px;
+      margin: 0 60px 30px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Decorative glow */
+    .deal-banner::before {
+      content: "";
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(108,99,255,0.15) 0%, transparent 70%);
+      right: -100px;
+      top: -100px;
+      border-radius: 50%;
+    }
+
+    .deal-text {
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+
+    .deal-tag {
+      display: inline-block;
+      background: rgba(255,101,132,0.15);
+      color: var(--accent2);
+      border: 1px solid rgba(255,101,132,0.25);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .deal-text h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .deal-text p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 24px;
+      max-width: 420px;
+    }
+
+    /* Countdown timer */
+    .countdown {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .count-box {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      text-align: center;
+      min-width: 60px;
+    }
+
+    .count-box .num {
+      font-family: 'Syne', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    .count-box .lbl {
+      font-size: 9px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 2px;
+    }
+
+    /* Deal product image side */
+    .deal-img {
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .deal-img img {
+      width: 280px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    /* Deal price badge on image */
+    .deal-price-badge {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      background: linear-gradient(135deg, var(--accent2), #ff8fa3);
+      color: white;
+      border-radius: 50%;
+      width: 72px;
+      height: 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      line-height: 1.2;
+      box-shadow: 0 8px 20px rgba(255,101,132,0.4);
+    }
+
+    /* ============================================================
+       TESTIMONIALS / REVIEWS SECTION
+       ============================================================ */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .review-card {
+      background: var(--dark2);
+      border: 1px solid var(--border);
+      border-radius: var(--card-r);
+      padding: 24px;
+      transition: border-color 0.3s;
+    }
+
+    .review-card:hover {
+      border-color: rgba(108,99,255,0.35);
+    }
+
+    .review-stars {
+      color: #fbbf24;
+      font-size: 14px;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .review-text {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    /* Reviewer profile row */
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .reviewer-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .reviewer-name {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .reviewer-label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* ============================================================
+       NEWSLETTER SECTION
+       ============================================================ */
+    .newsletter {
+      background: var(--dark2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 80px 60px;
+      text-align: center;
+    }
+
+    .newsletter h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 34px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .newsletter p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 32px;
+    }
+
+    /* Email input + button */
+    .newsletter-form {
+      display: flex;
+      max-width: 480px;
+      margin: 0 auto;
+      gap: 0;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      padding: 15px 20px;
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      border-right: none;          /* Right border hata do (button se attach) */
+      border-radius: 14px 0 0 14px;
+      color: var(--text);
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .newsletter-form input:focus {
+      border-color: var(--accent);
+    }
+
+    .newsletter-form button {
+      padding: 15px 28px;
+      background: linear-gradient(135deg, var(--accent), #8b5cf6);
+      color: white;
+      border: none;
+      border-radius: 0 14px 14px 0;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: opacity 0.2s;
+    }
+
+    .newsletter-form button:hover {
+      opacity: 0.85;
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    footer {
+      background: var(--dark);
+      border-top: 1px solid var(--border);
+      padding: 50px 60px 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr; /* 4 columns */
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .footer-brand p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+      max-width: 260px;
+      margin-bottom: 20px;
+    }
+
+    /* Social icons row */
+    .socials {
+      display: flex;
+      gap: 10px;
+    }
+
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .social-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .footer-col h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+
+    .footer-col a {
+      display: block;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      margin-bottom: 10px;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: var(--accent);
+    }
+
+    /* Footer bottom bar */
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-bottom p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer-bottom a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12px;
+      margin-left: 20px;
+      transition: color 0.2s;
+    }
+
+    .footer-bottom a:hover {
+      color: var(--accent);
+    }
+
+    /* ============================================================
+       PAGE LOAD ANIMATION
+       ============================================================ */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Hero content animate hoga */
+    .hero-content { animation: fadeUp 0.7s ease both; }
+
+    /* Har product card alag delay se aaye */
+    .product-card:nth-child(1) { animation: fadeUp 0.5s ease 0.05s both; }
+    .product-card:nth-child(2) { animation: fadeUp 0.5s ease 0.10s both; }
+    .product-card:nth-child(3) { animation: fadeUp 0.5s ease 0.15s both; }
+    .product-card:nth-child(4) { animation: fadeUp 0.5s ease 0.20s both; }
+    .product-card:nth-child(5) { animation: fadeUp 0.5s ease 0.25s both; }
+    .product-card:nth-child(6) { animation: fadeUp 0.5s ease 0.30s both; }
+    .product-card:nth-child(7) { animation: fadeUp 0.5s ease 0.35s both; }
+    .product-card:nth-child(8) { animation: fadeUp 0.5s ease 0.40s both; }
+
+    /* ============================================================
+       RESPONSIVE DESIGN — Chote screens ke liye
+       ============================================================ */
+
+    /* Tablet: 1024px se chota */
+    @media (max-width: 1024px) {
+      .navbar       { padding: 0 24px; }
+      .section      { padding: 60px 24px; }
+      .deal-banner  { flex-direction: column; text-align: center; margin: 0 24px 30px; }
+      .deal-img img { width: 100%; }
+      .footer-grid  { grid-template-columns: 1fr 1fr; }
+      .newsletter   { padding: 60px 24px; }
+      .features-strip { padding: 40px 24px; gap: 30px; }
+    }
+
+    /* Mobile: 640px se chota */
+    @media (max-width: 640px) {
+      .nav-links    { gap: 16px; }
+      .nav-links a:not(.nav-cart) { display: none; } /* Nav links chhupao */
+      .hero h1      { font-size: 34px; }
+      .footer-grid  { grid-template-columns: 1fr; }
+      .hero-stats   { gap: 30px; }
+      .countdown    { justify-content: center; }
+      .newsletter-form { flex-direction: column; border-radius: 14px; }
+      .newsletter-form input  { border-right: 1px solid var(--border); border-radius: 14px; }
+      .newsletter-form button { border-radius: 14px; }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ================================================
+       STICKY NAVBAR
+       position:sticky = scroll hone par bhi upar rahe
+       ================================================ -->
+  <nav class="navbar">
+
+    <!-- Logo -->
+    <a href="#" class="nav-logo">
+      <span>AI</span>Store
+    </a>
+
+    <!-- Navigation links -->
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Products</a>
+      <a href="#">Deals</a>
+      <a href="#">Blog</a>
+      <a href="#">About</a>
+      <!-- Cart button with item count -->
+      <a href="#" class="nav-cart">
+        🛒 Cart
+        <span class="cart-count">4</span>
+      </a>
+    </div>
+
+  </nav>
+  <!-- End Navbar -->
+
+
+  <!-- ================================================
+       HERO SECTION
+       Page ka sabse upar wala bada banner
+       ================================================ -->
+  <section class="hero">
+    <div class="hero-content">
+
+      <!-- Small label -->
+      <div class="hero-eyebrow">
+        <span class="blink"></span>
+        2026 Collection Live Now
+      </div>
+
+      <!-- Main heading -->
+      <h1>
+        Next-Gen<br>
+        <span class="grad-text">AI Gadgets</span><br>
+        For Smarter Living
+      </h1>
+
+      <!-- Paragraph -->
+      <p>
+        Discover cutting-edge artificial intelligence products built for
+        students, developers, and tech enthusiasts.
+      </p>
+
+      <!-- Action buttons -->
+      <div class="hero-btns">
+        <a href="#products" class="btn-primary">
+          Shop Now &rarr;
+        </a>
+        <a href="#" class="btn-secondary">
+          View Deals ⚡
+        </a>
+      </div>
+
+      <!-- Stats row -->
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="num">500+</div>
+          <div class="label">AI Products</div>
+        </div>
+        <div class="stat-item">
+          <div class="num">98%</div>
+          <div class="label">Satisfaction</div>
+        </div>
+        <div class="stat-item">
+          <div class="num">50K+</div>
+          <div class="label">Happy Customers</div>
+        </div>
+        <div class="stat-item">
+          <div class="num">24/7</div>
+          <div class="label">AI Support</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <!-- End Hero -->
+
+
+  <!-- ================================================
+       FEATURES STRIP
+       3 icon + text features horizontal row
+       ================================================ -->
+  <div class="features-strip">
+
+    <div class="feat-item">
+      <div class="feat-icon" style="background:rgba(108,99,255,0.12);">🚚</div>
+      <div>
+        <div class="feat-title">Free Shipping</div>
+        <div class="feat-desc">On all orders above $100</div>
+      </div>
+    </div>
+
+    <div class="feat-item">
+      <div class="feat-icon" style="background:rgba(0,229,255,0.1);">🔒</div>
+      <div>
+        <div class="feat-title">Secure Payments</div>
+        <div class="feat-desc">100% encrypted & safe</div>
+      </div>
+    </div>
+
+    <div class="feat-item">
+      <div class="feat-icon" style="background:rgba(0,214,143,0.1);">🔄</div>
+      <div>
+        <div class="feat-title">Easy Returns</div>
+        <div class="feat-desc">30-day hassle-free returns</div>
+      </div>
+    </div>
+
+    <div class="feat-item">
+      <div class="feat-icon" style="background:rgba(255,101,132,0.1);">🤖</div>
+      <div>
+        <div class="feat-title">AI Support</div>
+        <div class="feat-desc">24/7 smart chatbot help</div>
+      </div>
+    </div>
+
+  </div>
+  <!-- End Features Strip -->
+
+
+  <!-- ================================================
+       PRODUCT GRID SECTION
+       id="products" — hero ka "Shop Now" yahan aata hai
+       ================================================ -->
+  <section class="section" id="products">
+
+    <!-- Section heading -->
+    <div class="section-head">
+      <div class="section-tag">Our Collection</div>
+      <h2>Featured AI <span class="grad-text">Products</span></h2>
+      <p>Hand-picked artificial intelligence gadgets for every use case</p>
+    </div>
+
+    <!-- Category filter buttons -->
+    <div class="filter-bar">
+      <a href="#" class="filter-btn active">All Products</a>
+      <a href="#" class="filter-btn">Robots</a>
+      <a href="#" class="filter-btn">Wearables</a>
+      <a href="#" class="filter-btn">Smart Home</a>
+      <a href="#" class="filter-btn">Cameras</a>
+      <a href="#" class="filter-btn">Audio</a>
+      <a href="#" class="filter-btn">Health AI</a>
+    </div>
+
+    <!-- Product cards grid -->
+    <div class="product-grid">
+
+
+      <!-- ======= PRODUCT CARD 1 ======= -->
+      <div class="product-card">
+
+        <!-- Badge -->
+        <div class="product-badge badge-new">New</div>
+
+        <!-- Wishlist button -->
+        <div class="wish-btn">🤍</div>
+
+        <!-- Image box: overflow:hidden se zoom card se bahar nahi jayega -->
+        <div class="product-img-box">
+          <img src="https://picsum.photos/seed/robot1/400/300" alt="SmartBot Pro X1">
+          <!-- Quick view button (hover par dikhega) -->
+          <button class="quick-view">Quick View</button>
+        </div>
+
+        <!-- Product info -->
+        <div class="product-info">
+          <div class="prod-category">🤖 Robot</div>
+          <div class="prod-name">SmartBot Pro X1</div>
+          <div class="prod-rating">
+            <span class="stars">★★★★★</span>
+            <span class="rating-count">(128 reviews)</span>
+          </div>
+          <div class="prod-divider"></div>
+          <div class="prod-footer">
+            <div class="prod-price">
+              <span class="price-now">$299</span>
+              <span class="price-old">$399 &nbsp;
+                <span class="price-off">25% OFF</span>
+              </span>
+            </div>
+            <!-- Gradient Buy Now button -->
+            <button class="buy-btn">Buy Now →</button>
+          </div>
+        </div>
+      </div>
+      <!-- End Card 1 -->
+
+
+      <!-- ======= PRODUCT CARD 2 ======= -->
+      <div class="product-card">
+        <div class="product-badge badge-sale">Sale</div>
+        <div class="wish-btn">🤍</div>
+        <div class="product-img-box">
+          <img src="https://picsum.photos/seed/watch2/400/300" alt="NeuroWatch AI Band">
+          <button class="quick-view">Quick View</button>
+        </div>
+        <div class="product-info">
+          <div class="prod-category">⌚ Wearable</div>
+          <div class="prod-name">NeuroWatch AI Band</div>
+          <div class="prod-rating">
+            <span class="stars">★★★★☆</span>
+            <span class="rating-count">(84 reviews)</span>
+          </div>
+          <div class="prod-divider"></div>
+          <div class="prod-footer">
+            <div class="prod-price">
+              <span class="price-now">$149</span>
+              <span class="price-old">$220 &nbsp;
+                <span class="price-off">32% OFF</span>
+              </span>
+            </div>
+            <button class="buy-btn">Buy Now →</button>
+          </div>
+        </div>
+      </div>
+      <!-- End Card 2 -->
+
+
+      <!-- ======= PRODUCT CARD 3 ======= -->
+      <div class="product-card">
+        <div class="product-badge badge-hot">Hot</div>
+        <div class="wish-btn">🤍</div>
+        <div class="product-img-box">
+          <img src="https://picsum.photos/seed/cam3/400/300" alt="VisionAI Camera 4K">
+          <button class="quick-view">Quick View</button>
+        </div>
+        <div class="product-info">
+          <div class="prod-category">📷 Camera</div>
+          <div class="prod-name">VisionAI Camera 4K</div>
+          <div class="prod-rating">
+            <span class="stars">★★★★★</span>
+            <span class="rating-count">(210 reviews)</span>
+          </div>
+          <div class="prod-divider"></div>
+          <div class="prod-footer">
+            <div class="prod-price">
+              <span class="price-now">$199</span>
+              <span class="price-old">$250 &nbsp;
+                <span class="price-off">20% OFF</span>
+              </span>
+            </div>
+            <button class="buy-btn">Buy Now →</button>
+          </div>
+        </div>
+      </div>
+      <!-- End Card 3 -->
+
+
+      <!-- ======= PRODUCT CARD 4 ======= -->
+      <div class="product-card">
+        <div class="wish-btn">🤍</div>
+        <div class="product-img-box">
+          <img src="https://picsum.photos/seed/speaker4/400/300" alt="EchoMind Speaker Pro">
+          <button class="quick-view">Quick View</button>
+        </div>
+        <div class="product-info">
+          <div class="prod-category">🔊 Audio</div>
+          <div class="prod-name">EchoMind Speaker Pro</div>
+          <div class="prod-rating">
+            <span class="stars">★★★★☆</span>
+            <span class="rating-count">(67 reviews)</span>
+          </div>
+          <div class="prod-divider"></div>
+          <div class="prod-footer">
+            <div class="prod-price">
+              <span class="price-now">$89</span>
+              <span class="price-old">$120 &nbsp;
+                <span class="price-off">26% OFF</span>
+              </span>
+            </div>
+            <button class="buy-btn">Buy Now →</button>
+          </div>
+        </div>
+      </div>
+      <!-- End Card 4 -->
+
+
+      <!-- ======= PRODUCT CARD 5 ======= -->
+      <div class="product-card">
+        <div class="product-badge badge-new">New</div>
+        <div class="wish-btn">🤍</div>
+        <div class="product-img-box">
+          <img src="https://picsum.photos/seed/hub5/400/300" alt="HomeAI Control Hub">
+          <button class="quick-view">Quick View</button>
+        </div>
+        <div class="product-info">
+          <div class="prod-category">🏠 Smart Home</div>
+          <div class="prod-name">HomeAI Control Hub</div>
+          <div class="prod-rating">
+            <span class="stars">★★★★★</span>
+            <span class="rating-count">(95 reviews)</span>
+          </div>
+          <div class="prod-divider"></div>
+          <div class="prod-footer">
+            <div class="prod-price">
+              <span class="price-now">$179</span>
+              <span class="price-old">$229 &nbsp;
+                <span class="price-off">22% OFF</span>
+              </span>
+            </div>
+            <button class="buy-btn">Buy Now →</button>
+          </div>
+        </div>
+      </div>
+      <!-- End Card 5 -->
+
+
+      <!-- ======= PRODUCT CARD 6 ======= -->
+      <div class="product-card">
+        <div class="product-badge badge-sale">Sale</div>
+        <div class="wish-btn">🤍</div>
+        <div class="product-img-box">
+          <img src="https://picsum.photos/seed/glass6/400/300" alt="SeeAI Smart Glasses">
+          <button class="quick-view">Quick View</button>
+        </div>
+        <div class="product-info">
+          <div class="prod-category">👓 Wearable</div>
+          <div class="prod-name">SeeAI Smart Glasses</div>
+          <div class="prod-rating">
+            <span class="stars">★★★☆☆</span>
+            <span class="rating-count">(43 reviews)</span>
+          </div>
+          <div class="prod-divider"></div>
+          <div class="prod-footer">
+            <div class="prod-price">
+              <span class="price-now">$249</span>
+              <span class="price-old">$320 &nbsp;
+                <span class="price-off">22% OFF</span>
+              </span>
+            </div>
+            <button class="buy-btn">Buy Now →</button>
+          </div>
+        </div>
+      </div>
+      <!-- End Card 6 -->
+
+
+      <!-- ======= PRODUCT CARD 7 ======= -->
+      <div class="product-card">
+        <div class="product-badge badge-hot">Hot</div>
+        <div class="wish-btn">🤍</div>
+        <div class="product-img-box">
+          <img src="https://picsum.photos/seed/health7/400/300" alt="HealthAI Scanner">
+          <button class="quick-view">Quick View</button>
+        </div>
+        <div class="product-info">
+          <div class="prod-category">❤️ Health AI</div>
+          <div class="prod-name">HealthAI Body Scanner</div>
+          <div class="prod-rating">
+            <span class="stars">★★★★★</span>
+            <span class="rating-count">(156 reviews)</span>
+          </div>
+          <div class="prod-divider"></div>
+          <div class="prod-footer">
+            <div class="prod-price">
+              <span class="price-now">$399</span>
+              <span class="price-old">$499 &nbsp;
+                <span class="price-off">20% OFF</span>
+              </span>
+            </div>
+            <button class="buy-btn">Buy Now →</button>
+          </div>
+        </div>
+      </div>
+      <!-- End Card 7 -->
+
+
+      <!-- ======= PRODUCT CARD 8 ======= -->
+      <div class="product-card">
+        <div class="wish-btn">🤍</div>
+        <div class="product-img-box">
+          <img src="https://picsum.photos/seed/drone8/400/300" alt="DroneAI Mini">
+          <button class="quick-view">Quick View</button>
+        </div>
+        <div class="product-info">
+          <div class="prod-category">🚁 Drone</div>
+          <div class="prod-name">DroneAI Mini Pro</div>
+          <div class="prod-rating">
+            <span class="stars">★★★★☆</span>
+            <span class="rating-count">(72 reviews)</span>
+          </div>
+          <div class="prod-divider"></div>
+          <div class="prod-footer">
+            <div class="prod-price">
+              <span class="price-now">$329</span>
+              <span class="price-old">$420 &nbsp;
+                <span class="price-off">22% OFF</span>
+              </span>
+            </div>
+            <button class="buy-btn">Buy Now →</button>
+          </div>
+        </div>
+      </div>
+      <!-- End Card 8 -->
+
+
+    </div><!-- End Product Grid -->
+  </section>
+  <!-- End Products Section -->
+
+
+  <!-- ================================================
+       DEAL OF THE DAY BANNER
+       ================================================ -->
+  <div class="deal-banner">
+
+    <div class="deal-text">
+      <div class="deal-tag">Deal of the Day</div>
+      <h2>SmartBot Elite X2<br><span class="grad-text">Limited Offer!</span></h2>
+      <p>
+        The most advanced personal AI robot with voice control,
+        emotion detection, and autonomous navigation. Today only!
+      </p>
+
+      <!-- Countdown timer boxes -->
+      <div class="countdown">
+        <div class="count-box">
+          <div class="num">08</div>
+          <div class="lbl">Hours</div>
+        </div>
+        <div class="count-box">
+          <div class="num">42</div>
+          <div class="lbl">Mins</div>
+        </div>
+        <div class="count-box">
+          <div class="num">17</div>
+          <div class="lbl">Secs</div>
+        </div>
+      </div>
+
+      <a href="#" class="btn-primary">Grab the Deal &rarr;</a>
+    </div>
+
+    <!-- Deal product image -->
+    <div class="deal-img">
+      <img src="https://picsum.photos/seed/deal99/500/350" alt="SmartBot Elite X2">
+      <!-- Price badge on image corner -->
+      <div class="deal-price-badge">
+        <span style="font-size:10px;">ONLY</span>
+        <span>$599</span>
+        <span style="font-size:9px; color:rgba(255,255,255,0.7); text-decoration:line-through;">$899</span>
+      </div>
+    </div>
+
+  </div>
+  <!-- End Deal Banner -->
+
+
+  <!-- ================================================
+       CUSTOMER REVIEWS SECTION
+       ================================================ -->
+  <section class="section">
+
+    <div class="section-head">
+      <div class="section-tag">Reviews</div>
+      <h2>What Our <span class="grad-text">Customers</span> Say</h2>
+      <p>Real reviews from verified buyers of our AI products</p>
+    </div>
+
+    <div class="reviews-grid">
+
+      <!-- Review Card 1 -->
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+          The SmartBot Pro X1 completely changed how I manage my daily tasks.
+          It responds to voice commands accurately and the AI learns my preferences
+          over time. Worth every penny!
+        </p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:linear-gradient(135deg,#6c63ff,#00e5ff);">AK</div>
+          <div>
+            <div class="reviewer-name">Ahmed Khan</div>
+            <div class="reviewer-label">Verified Buyer · SmartBot Pro X1</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Card 2 -->
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+          VisionAI Camera is insanely good. The real-time object detection works
+          perfectly even in low light. Setup was super easy and the app integration
+          is flawless. Highly recommend!
+        </p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:linear-gradient(135deg,#ff6584,#f59e0b);">SR</div>
+          <div>
+            <div class="reviewer-name">Sara Rahim</div>
+            <div class="reviewer-label">Verified Buyer · VisionAI Camera 4K</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Card 3 -->
+      <div class="review-card">
+        <div class="review-stars">★★★★☆</div>
+        <p class="review-text">
+          NeuroWatch tracks my sleep and stress levels accurately. The health
+          insights from the AI are genuinely helpful. Battery lasts 5 days.
+          Shipping was fast too!
+        </p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:linear-gradient(135deg,#00d68f,#00e5ff);">MZ</div>
+          <div>
+            <div class="reviewer-name">Maria Zafar</div>
+            <div class="reviewer-label">Verified Buyer · NeuroWatch AI Band</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <!-- End Reviews Section -->
+
+
+  <!-- ================================================
+       NEWSLETTER SECTION
+       ================================================ -->
+  <div class="newsletter">
+    <div class="section-tag" style="margin-bottom:16px;">Stay Updated</div>
+    <h2>Get Exclusive <span class="grad-text">AI Deals</span> First</h2>
+    <p>Join 50,000+ subscribers and never miss a product launch or flash sale.</p>
+
+    <!-- Email subscribe form -->
+    <div class="newsletter-form">
+      <input type="email" placeholder="Enter your email address...">
+      <button>Subscribe →</button>
+    </div>
+  </div>
+  <!-- End Newsletter -->
+
+
+  <!-- ================================================
+       FOOTER
+       ================================================ -->
+  <footer>
+    <div class="footer-grid">
+
+      <!-- Brand column -->
+      <div class="footer-brand">
+        <h3><span style="background:linear-gradient(135deg,#6c63ff,#00e5ff); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">AI</span>Store</h3>
+        <p>Your go-to destination for cutting-edge artificial intelligence products. Built for students, developers, and tech innovators.</p>
+        <!-- Social icons -->
+        <div class="socials">
+          <a href="#" class="social-btn">𝕏</a>
+          <a href="#" class="social-btn">in</a>
+          <a href="#" class="social-btn">ig</a>
+          <a href="#" class="social-btn">yt</a>
+        </div>
+      </div>
+
+      <!-- Links column 1 -->
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="#">All Products</a>
+        <a href="#">Robots</a>
+        <a href="#">Wearables</a>
+        <a href="#">Smart Home</a>
+        <a href="#">New Arrivals</a>
+      </div>
+
+      <!-- Links column 2 -->
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">FAQ</a>
+        <a href="#">Shipping Info</a>
+        <a href="#">Returns</a>
+        <a href="#">Track Order</a>
+        <a href="#">Contact Us</a>
+      </div>
+
+      <!-- Links column 3 -->
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+        <a href="#">Partners</a>
+      </div>
+
+    </div><!-- End Footer Grid -->
+
+    <!-- Footer bottom bar -->
+    <div class="footer-bottom">
+      <p>&copy; 2026 AIStore. All rights reserved. Designed by Students.</p>
+      <div>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+
+  </footer>
+  <!-- End Footer -->
+
+
+  <!-- ================================================
+       JAVASCRIPT
+       Countdown timer + Filter buttons active state
+       ================================================ -->
+  <script>
+
+    // ============================================
+    // COUNTDOWN TIMER
+    // Deal ke liye countdown 8 hours, 42 min, 17 sec se shuru
+    // ============================================
+
+    // Seconds mein total time calculate karo
+    let totalSeconds = (8 * 3600) + (42 * 60) + 17;
+
+    // Har second countdown update karo
+    const timer = setInterval(function() {
+
+      totalSeconds--;              // Ek second kam karo
+
+      // Agar waqt khatam ho jaye
+      if (totalSeconds <= 0) {
+        clearInterval(timer);      // Timer band karo
+        return;
+      }
+
+      // Hours, minutes, seconds calculate karo
+      const h = Math.floor(totalSeconds / 3600);
+      const m = Math.floor((totalSeconds % 3600) / 60);
+      const s = totalSeconds % 60;
+
+      // DOM mein update karo (screen par dikhao)
+      // padStart(2, '0') = single digit ko "08" jaisa banao
+      document.querySelectorAll('.count-box .num')[0].textContent = String(h).padStart(2, '0');
+      document.querySelectorAll('.count-box .num')[1].textContent = String(m).padStart(2, '0');
+      document.querySelectorAll('.count-box .num')[2].textContent = String(s).padStart(2, '0');
+
+    }, 1000); // 1000ms = 1 second
+
+
+    // ============================================
+    // FILTER BUTTONS — Click par active class lagao
+    // ============================================
+
+    // Sare filter buttons select karo
+    const filterBtns = document.querySelectorAll('.filter-btn');
+
+    // Har button par click event lagao
+    filterBtns.forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();                        // Link navigate na kare
+
+        // Sab buttons se active class hata do
+        filterBtns.forEach(b => b.classList.remove('active'));
+
+        // Sirf clicked button par active class lagao
+        btn.classList.add('active');
+      });
+    });
+
+
+    // ============================================
+    // WISHLIST BUTTON — Click par heart toggle
+    // ============================================
+
+    const wishBtns = document.querySelectorAll('.wish-btn');
+
+    wishBtns.forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();                       // Card click na ho
+
+        // Toggle: 🤍 aur ❤️ ke beech
+        if (btn.textContent === '🤍') {
+          btn.textContent = '❤️';
+          btn.style.background = 'rgba(255,101,132,0.3)';
+        } else {
+          btn.textContent = '🤍';
+          btn.style.background = 'rgba(8,9,13,0.6)';
+        }
+      });
+    });
+
+
+    // ============================================
+    // CART BUTTON — Buy Now click par count update
+    // ============================================
+
+    let cartCount = 4; // Starting cart count
+
+    const buyBtns = document.querySelectorAll('.buy-btn');
+    const cartCountEl = document.querySelector('.cart-count');
+
+    buyBtns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        cartCount++;                               // Count barhao
+        cartCountEl.textContent = cartCount;       // Screen par update karo
+
+        // Button text thodi der ke liye change karo
+        btn.textContent = 'Added! ✓';
+        btn.style.background = 'linear-gradient(135deg, #00d68f, #00b377)';
+
+        // 1.5 second baad wapis karo
+        setTimeout(function() {
+          btn.textContent = 'Buy Now →';
+          btn.style.background = '';
+        }, 1500);
+      });
+    });
+
+  </script>
+
+</body>
+</html>
